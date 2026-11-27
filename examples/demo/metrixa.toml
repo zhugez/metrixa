@@ -1,0 +1,11 @@
+schema_version = 1
+name = "arithmetic-demo"
+repository = "repository"
+reference = "HEAD"
+data_dir = ".metrixa"
+timeout_secs = 10
+output_limit_bytes = 65536
+retain_workspaces = false
+[execution]
+kind = "host"
+trusted = true

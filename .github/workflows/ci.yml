@@ -1,0 +1,32 @@
+name: Rust and credential-free demo
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo build --release --locked
+      - name: Credential-free public workflow
+        working-directory: examples/demo
+        run: |
+          python3 setup.py
+          ../../target/release/metrixa validate --experiment experiment.yaml
+          ../../target/release/metrixa run --experiment experiment.yaml --json > run.json
+          ID=$(python3 -c 'import json; print(json.load(open("run.json"))["experiment"]["id"])')
+          ../../target/release/metrixa inspect "$ID" --verify
+          ../../target/release/metrixa compare "$ID"
+          ../../target/release/metrixa gate "$ID" --minimum-delta 0.5
+          ../../target/release/metrixa export "$ID" --format csv --output trials.csv
+          set +e
+          ../../target/release/metrixa gate "$ID" --minimum-pairs 5
+          STATUS=$?
+          set -e
+          test "$STATUS" -eq 1

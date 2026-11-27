@@ -1,0 +1,8 @@
+schema_version: 1
+name: arithmetic-comparison
+suite: suite.yaml
+baseline: baseline.toml
+candidate: candidate.toml
+repeats: 2
+concurrency: 2
+seed: 42

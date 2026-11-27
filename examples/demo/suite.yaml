@@ -1,0 +1,23 @@
+schema_version: 1
+id: arithmetic
+tasks:
+  - id: addition
+    prompt: Correct add(a, b) in answer.py. Preserve the grader.
+    protected_paths: [verify.py]
+    evaluators:
+      - id: addition-test
+        kind: test
+        command: {program: python3, args: [verify.py, add]}
+        timeout_secs: 5
+        success_codes: [0]
+        failure_codes: [1]
+  - id: subtraction
+    prompt: Correct sub(a, b) in answer.py. Preserve the grader.
+    protected_paths: [verify.py]
+    evaluators:
+      - id: subtraction-test
+        kind: assertion
+        command: {program: python3, args: [verify.py, sub]}
+        timeout_secs: 5
+        success_codes: [0]
+        failure_codes: [1]

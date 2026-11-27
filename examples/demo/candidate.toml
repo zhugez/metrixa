@@ -1,0 +1,6 @@
+schema_version = 1
+id = "corrected"
+[agent]
+kind = "mock"
+[agent.edits]
+"answer.py" = "def add(a, b): return a + b\ndef sub(a, b): return a - b\n"

@@ -1,0 +1,24 @@
+[package]
+name = "metrixa"
+version = "0.1.0"
+edition = "2024"
+description = "A local-first evaluation engine for coding agents. Measure. Compare. Improve."
+license = "Apache-2.0"
+repository = "https://github.com/zhugez/metrixa"
+readme = "README.md"
+include = ["/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/CONTRIBUTING.md", "/SECURITY.md", "/CHANGELOG.md", "/src/**", "/tests/**", "/docs/**", "/examples/*.rs", "/examples/demo/*.toml", "/examples/demo/*.yaml", "/examples/demo/setup.py", "/.github/workflows/ci.yml"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde-saphyr = { version = "2.2", default-features = false, features = ["deserialize"] }
+sha2 = "0.11"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "signal"] }
+nix = { version = "0.30", features = ["signal", "process", "user"] }
+tempfile = "3"
+toml = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+
