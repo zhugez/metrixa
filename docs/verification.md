@@ -94,9 +94,9 @@ cargo run --locked --example verify_container
 cargo run --locked --example verify_pi
 ```
 
-The optimized release build and local Cargo package verification pass. The package contains 51 files, including Cargo.lock, LICENSE, implementation, tests, documentation and runnable demo definitions. Package-content checks exclude .pi, .metrixa, generated demo repositories/results and target artifacts. No main-repository commit, push, tag or publication occurred.
+The optimized release build and local Cargo package verification pass. The package contains 53 files, including Cargo.lock, LICENSE, implementation, tests, documentation and runnable demo definitions. Package-content checks exclude .pi, .metrixa, generated demo repositories/results and target artifacts. These local source-candidate checks create no commits, tags or publications and do not push changes. This source candidate includes working-tree adapter and test changes beyond the separate installer snapshot below.
 
-The README workflow passed in a fresh temporary directory using copied demo definitions and the built release binary. It completed eight trials, verified stored artifacts, measured the expected +1.0 correctness delta, accepted the configured gate, rejected an insufficient-pair gate, and exported eight CSV/JSON observations. All 19 local Markdown links checked successfully. The credential-free CI workflow supplies those same checks with pinned action revisions. Hosted CI has not run in this local preparation.
+The README workflow passed in a fresh temporary directory using copied demo definitions and the built release binary. It completed eight trials, verified stored artifacts, measured the expected +1.0 correctness delta, accepted the configured gate, rejected an insufficient-pair gate, and exported eight CSV/JSON observations. All 22 local Markdown links checked successfully. The credential-free CI workflow supplies those same checks with pinned action revisions. Hosted CI has not run in this local preparation.
 
 The final Docker recheck passed against the same recorded immutable local Alpine image. Resource/network/root-filesystem/privilege checks, writable workspace, redaction, timeout, cancellation and owned-container cleanup passed again.
 
@@ -151,4 +151,20 @@ The installer pins the actual archive checksum. Thirteen installer checks passed
 
 The installed executable ran --help and the bundled mock workflow without Rust or GitHub credentials on its PATH. Validation, eight trials, verified inspection, the expected +1.0 correctness delta, passing/rejected gates and an eight-row CSV export passed. The local Cargo package verified and contained 53 files without local state or generated demo results. Site generation checked 22 pages and 185 local links/assets, including quickstart anchors. No Cloudflare deployment is included in this installer release. No new advisory scan, signature or reproducible-build claim is made.
 
-The controlled-download installer check does not establish public URL availability. Publication and exact public-command verification are recorded separately below when observed.
+The controlled-download installer check does not establish public URL availability. The separate public-command check is recorded below.
+
+## Published release and public installation — 2026-11-27
+
+GitHub Release `v0.1.0` was published at `2026-11-27T01:23:32Z` at https://github.com/zhugez/metrixa/releases/tag/v0.1.0. The tag points to `1ff987acfafcc82a3fb5236316011e576b8c4bf5`. GitHub reported a published, non-draft, non-prerelease release with all three assets uploaded: the 3,179,103-byte Linux musl archive, SHA256SUMS and install.sh. The source branch and tag were pushed without force or replacement.
+
+The exact command extracted from README was executed against the public URL in a temporary HOME with spaces in its path:
+
+```sh
+curl -fsSL https://github.com/zhugez/metrixa/raw/main/install.sh | sh
+```
+
+The environment forwarded no GitHub credentials. Neither cargo nor rustc was on PATH. The actual public download passed the installer's pinned checksum. The installed version was `metrixa 0.1.0`; --help succeeded, and the installed binary hash and BUILD-INFO.json matched the locally verified release archive.
+
+The README's complete demo shell block then ran against the bundled installed files after loading the generated Bash PATH configuration. It validated the experiment, ran eight trials, verified referenced artifacts, measured a +1.0 correctness delta, passed the 0.5 gate and exported eight CSV rows. A separate insufficient-pair gate returned the expected status 1. Executing the public install command again preserved the binary and left exactly one PATH line in .bashrc. The temporary HOME and its demo/evidence were removed after verification.
+
+The machine-readable local receipt is `target/installer-verification/public-install.json`. It records the exact command, version, source commit, archive/binary hashes, absent Rust tools and credentials, trial/export counts, gate status and reinstall/PATH checks. Historical live Pi and Docker evidence above remains historical; this installer change did not rerun those credentialed integrations. The existing site can regenerate documentation from these sources, but no production website deployment is part of this release.
