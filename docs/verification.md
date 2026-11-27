@@ -76,7 +76,11 @@ Verification also exposed concurrent parent-directory creation returning File ex
 
 The descendant test observed a process disappear between immediate status reads. It now allows up to two seconds to observe termination and still rejects a surviving descendant. The focused cleanup check passed 20 repetitions before the final full-suite run.
 
-The final suite contains 24 tests, including installed Pi discovery, effective state paths and telemetry checks when METRIXA_VERIFY_INSTALLED_PI=1. Formatting, locked tests and strict all-target Clippy pass. Additional checks cover private raw protocol parsing before persisted-log redaction, JSON-escaped secrets, non-UTF-8 Pi output, CLI timeout/cancellation, workspace cleanup, redacted agent output, rejection of secret-bearing patches and rejection of remote Docker endpoints.
+A sixth completion audit recovered a forwarded credential by concatenating normal Pi text-delta fields across retained events. Exact-value redaction removed the completed credential but left recoverable fragments. The adapter now omits Pi stdout/stderr payloads before persistence, including failed discovery output. Logs retain an explicit notice, and discovery records explain the limitation. Bounded protocol parsing still supplies settlement checks and validated metrics.
+
+The public CLI regression first failed by recovering the credential from agent-stdout. It now checks successful, nonzero-exit, truncated, output-limited and timed-out runs, plus a value known only through the other profile. It inspects decoded SQLite records, exports, retained event deltas and artifact integrity. Normal CLI fixtures now allow ten seconds for agent/evaluator commands after a parallel run exceeded their two-second deadlines under measured host CPU pressure. Timeout-specific cases keep explicit one- or two-second limits.
+
+The final suite contains 25 tests, including installed Pi discovery, effective state paths and telemetry checks when METRIXA_VERIFY_INSTALLED_PI=1. Formatting, locked tests and strict all-target Clippy pass. Additional checks cover private raw protocol parsing before persisted-log redaction, JSON-escaped secrets, non-UTF-8 Pi output, CLI timeout/cancellation, workspace cleanup, redacted agent output, rejection of secret-bearing patches and rejection of remote Docker endpoints.
 
 Commands:
 
@@ -100,7 +104,9 @@ The pre-audit Pi recheck reported 37,176 total tokens and 6,431 ms agent duratio
 
 The credentialed Pi 1.6.1 smoke after the discovery-failure correction passed, with state and package directory overrides cleared. Adapter-owned settings and the explicit environment override disabled telemetry. It created exactly verified followed by a newline and observed one tool execution and terminal settlement. It reported 37,171 total tokens and measured 9,065 ms agent duration. Usage remains provider-reported, and cost remains unavailable. Redacted evidence is local at .metrixa/verification/pi-smoke-discovery-typed.json and excluded from the package.
 
-The final credentialed Pi 1.6.1 file-edit smoke passed after the patch-persistence correction. It used the same isolated state and telemetry controls, created exactly verified followed by a newline, and observed one tool execution and terminal settlement. It reported 37,170 total tokens and measured 8,373 ms agent duration. Usage remains provider-reported, and cost remains unavailable. Evidence is local at .metrixa/verification/pi-smoke-release-candidate.json. The separate public CLI regression verifies patch safety and binary replay.
+The credentialed Pi 1.6.1 file-edit smoke passed after the patch-persistence correction. It used the same isolated state and telemetry controls, created exactly verified followed by a newline, and observed one tool execution and terminal settlement. It reported 37,170 total tokens and measured 8,373 ms agent duration. Usage remains provider-reported, and cost remains unavailable. Evidence is local at .metrixa/verification/pi-smoke-release-candidate.json. The separate public CLI regression verifies patch safety and binary replay.
+
+The final credentialed Pi 1.6.1 file-edit smoke passed after the streaming-log correction. It created exactly verified followed by a newline, observed one tool execution and terminal settlement, and retained omission notices instead of stdout/stderr payloads. It reported 37,174 total tokens and measured 38,640 ms agent duration. Usage remains provider-reported, and cost remains unavailable. Evidence is local at .metrixa/verification/pi-smoke-stream-private.json.
 
 The smoke used a 45-second timeout and 1024 output-token setting with explicitly forwarded credentials. These bounds do not establish a monetary budget.
 
@@ -110,7 +116,9 @@ Platform evidence is limited to Linux. Host mode remains an explicit trust decis
 
 ## One-command binary release preparation — 2026-11-27
 
-The installer work reuses Invar's Linux/WSL x86_64 pattern. Release source was committed as `3600d0f3177f1b1d1f917daf25661d7c148ba405`. Later working-tree changes to the adapter and CLI tests are outside this installer release and remain unstaged. The binary's BUILD-INFO.json identifies the committed source, compiler and binary/lockfile hashes.
+The installer work reuses Invar's Linux/WSL x86_64 pattern. The release source baseline is `d0a0cfd89caf08f90203c4f2ab13a5933753ba97`. Later working-tree changes to the adapter and CLI tests are outside this installer release and remain unstaged. The binary's BUILD-INFO.json identifies build commit `08e2f971cb8671b0362e59492d68cd89f676c519`, compiler and binary/lockfile hashes. The build commit retains the baseline's Cargo.toml, Cargo.lock and src tree unchanged.
+
+GitHub rejected the initial push because the local author email was private. The two unpublished release commits were recreated with a project release identity and identical trees. The archive was then rebuilt from an isolated, clean worktree. Its executable hash is unchanged. No account privacy setting or unrelated working-tree change was modified.
 
 Observed checks:
 
@@ -131,10 +139,10 @@ Native locked tests and strict Clippy passed. The committed release source was a
 
 A build-only musl C compiler was extracted locally under target from Ubuntu's musl/musl-dev/musl-tools packages. No system-wide install or sudo was needed. ELF inspection found no interpreter or required shared libraries. The archive retains 88 dependency notice sets, Rust and musl notices, the project license, Cargo.lock, build identity and only the clean runnable demo files.
 
-Archive: `metrixa-v0.1.0-x86_64-unknown-linux-musl.tar.gz` (3,179,348 bytes).
+Archive: `metrixa-v0.1.0-x86_64-unknown-linux-musl.tar.gz` (3,179,103 bytes).
 
 ```text
-archive SHA-256: 0572b7a4ae7ea865d9fb80b31c4ded2681f57858963454098abeff15fecad80f
+archive SHA-256: 41a4518b3b2bbbddba033f68338ae6e6ae586bf37e94ab86822a2a73d6bab13c
 binary SHA-256: 16ba01fa53be4f33a2e95271f27ea33085d75d393cd1ffcfe4412cbd27581628
 Cargo.lock SHA-256: 0493a1eef31515b500bc13e46f9224e694a8402dd9c3958fdf915d7a715f331a
 ```

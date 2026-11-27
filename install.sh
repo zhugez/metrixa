@@ -34,7 +34,7 @@ main() {
         *) fail 'XDG_DATA_HOME must be an absolute path.' ;;
     esac
     version=0.1.0
-    expected_sha256=0572b7a4ae7ea865d9fb80b31c4ded2681f57858963454098abeff15fecad80f
+    expected_sha256=41a4518b3b2bbbddba033f68338ae6e6ae586bf37e94ab86822a2a73d6bab13c
     name="metrixa-v$version-x86_64-unknown-linux-musl"
     bin_dir="$HOME/.local/bin"
     data_dir="$data_home/metrixa"
